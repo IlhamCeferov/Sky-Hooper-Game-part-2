@@ -44,12 +44,26 @@
         aria-label="Sky Hooper start page"
       >
         <div class="landing-artwork">
-          <div id="landing-fallback" class="landing-fallback">
+          <img
+            id="landing-cover-img"
+            src="/assets/aistudio/4e995c11d5d8f00cf4ac04fb7654160bee572218e4a8fe45_d81cea3b.jpg"
+            alt="Sky Hooper cover screen"
+            referrerpolicy="no-referrer"
+            class="landing-cover-img"
+          />
+
+          <div id="landing-fallback" class="landing-fallback is-hidden">
             <h1 class="landing-fallback-title">Sky Hooper</h1>
             <p class="landing-fallback-subtitle">
               Simulator 2026 Realistic Geographical
             </p>
           </div>
+
+          <div class="landing-clouds" aria-hidden="true">
+            <canvas id="landing-clouds-canvas"></canvas>
+          </div>
+
+          <div class="landing-scrim" aria-hidden="true"></div>
         </div>
       </section>
 
