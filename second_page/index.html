@@ -147,7 +147,7 @@
               </linearGradient>
             </defs>
 
-            <!-- Clouds in the cockpit windows -->
+            <!-- Clouds in cockpit windows -->
             <g clip-path="url(#cockpit-windshields-clip)">
               <foreignObject x="0" y="0" width="1376" height="470">
                 <div class="cockpit-clouds-layer">
@@ -203,14 +203,13 @@
             </g>
           </svg>
 
-          <!-- START button glow -->
+          <!-- START control -->
           <div
             id="gauge-glow-start"
             class="cockpit-gauge-glow cockpit-gauge-glow--start"
             aria-hidden="true"
           ></div>
 
-          <!-- START button -->
           <button
             id="btn-cockpit-start"
             type="button"
@@ -220,6 +219,18 @@
             <span class="cockpit-btn-halo" aria-hidden="true"></span>
             <span class="cockpit-btn-ring" aria-hidden="true"></span>
             <span class="cockpit-btn-label">START</span>
+          </button>
+
+          <!-- CONTINUE control -->
+          <button
+            id="btn-cockpit-continue"
+            type="button"
+            aria-label="Continue flight"
+            class="cockpit-btn cockpit-btn--continue"
+          >
+            <span class="cockpit-btn-halo" aria-hidden="true"></span>
+            <span class="cockpit-throttle-ring" aria-hidden="true"></span>
+            <span class="cockpit-btn-label">CONTINUE</span>
           </button>
         </div>
       </main>
