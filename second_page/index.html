@@ -117,6 +117,7 @@
         class="page-screen cockpit-page is-hidden"
         aria-label="Cockpit control cabin"
       >
+        <!-- Cockpit Header -->
         <header class="cockpit-header">
           <span class="cockpit-brand">Sky Hooper</span>
 
@@ -192,6 +193,7 @@
           </div>
         </header>
 
+        <!-- Cockpit Background -->
         <main class="cockpit-main">
           <div id="cockpit-stage" class="cockpit-stage">
             <img
@@ -207,221 +209,7 @@
               class="cockpit-backdrop-fallback is-hidden"
             ></div>
 
-            <!-- SVG COCKPIT CONTROLS -->
-            <svg
-              id="cockpit-stage-svg"
-              viewBox="0 0 1376 768"
-              aria-hidden="true"
-              class="cockpit-stage-svg"
-            >
-              <defs>
-                <!-- Cockpit Window Shapes -->
-                <clipPath id="cockpit-windshields-clip">
-                  <path
-                    d="M 30 34 Q 325 90 644 114 L 642 426 Q 400 434 166 446 Q 92 250 30 34 Z"
-                  />
-                  <path
-                    d="M 728 114 Q 1048 90 1344 34 Q 1280 250 1208 446 Q 974 434 732 426 Z"
-                  />
-                </clipPath>
-
-                <!-- Left Yoke Shape -->
-                <clipPath id="left-yoke-clip">
-                  <path
-                    d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z"
-                  />
-                </clipPath>
-
-                <!-- Right Yoke Shape -->
-                <clipPath id="right-yoke-clip">
-                  <path
-                    d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z"
-                  />
-                </clipPath>
-
-                <!-- Center Throttle Shapes -->
-                <clipPath id="center-throttles-clip">
-                  <path
-                    d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z"
-                  />
-                </clipPath>
-
-                <clipPath id="center-slot-window">
-                  <rect
-                    x="598"
-                    y="512"
-                    width="176"
-                    height="142"
-                    rx="6"
-                  />
-                </clipPath>
-
-                <!-- Yoke Background Gradient -->
-                <radialGradient
-                  id="yoke-recess-grad"
-                  cx="50%"
-                  cy="45%"
-                  r="60%"
-                >
-                  <stop offset="0%" stop-color="#141a20" />
-                  <stop offset="65%" stop-color="#0f1419" />
-                  <stop offset="100%" stop-color="#1a2027" />
-                </radialGradient>
-
-                <!-- Throttle Console Gradient -->
-                <linearGradient
-                  id="throttle-console-grad"
-                  x1="0%"
-                  y1="0%"
-                  x2="0%"
-                  y2="100%"
-                >
-                  <stop offset="0%" stop-color="#323840" />
-                  <stop offset="50%" stop-color="#262c33" />
-                  <stop offset="100%" stop-color="#1b2026" />
-                </linearGradient>
-              </defs>
-
-              <!-- Moving Clouds Inside Cockpit Windows -->
-              <g clip-path="url(#cockpit-windshields-clip)">
-                <foreignObject
-                  x="0"
-                  y="0"
-                  width="1376"
-                  height="470"
-                >
-                  <div class="cockpit-clouds-layer">
-                    <canvas id="cockpit-clouds-canvas"></canvas>
-                    <div class="cockpit-cloud-band animate-cloud-band"></div>
-                  </div>
-                </foreignObject>
-              </g>
-
-              <!-- LEFT CONTROL YOKE -->
-              <g id="cockpit-left-recess" class="cockpit-recess">
-                <path
-                  d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z"
-                  fill="url(#yoke-recess-grad)"
-                />
-                <circle
-                  cx="372"
-                  cy="596"
-                  r="34"
-                  fill="#1d242c"
-                  stroke="#2d3640"
-                  stroke-width="3"
-                />
-                <circle
-                  cx="372"
-                  cy="596"
-                  r="20"
-                  fill="#101419"
-                />
-              </g>
-
-              <g transform="translate(372, 608)">
-                <g id="cockpit-left-yoke" class="cockpit-yoke-left">
-                  <g
-                    transform="translate(-372, -608)"
-                    clip-path="url(#left-yoke-clip)"
-                  >
-                    <image
-                      href="/assets/aistudio/Unknoeewn_aa27e032.webp"
-                      x="0"
-                      y="0"
-                      width="1376"
-                      height="768"
-                    />
-                  </g>
-                </g>
-              </g>
-
-              <!-- CENTER THROTTLE LEVERS -->
-              <g id="cockpit-center-recess" class="cockpit-recess">
-                <path
-                  d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z"
-                  fill="url(#throttle-console-grad)"
-                />
-
-                <rect
-                  x="634"
-                  y="534"
-                  width="24"
-                  height="114"
-                  rx="4"
-                  fill="#0d1015"
-                />
-
-                <rect
-                  x="706"
-                  y="538"
-                  width="24"
-                  height="110"
-                  rx="4"
-                  fill="#0d1015"
-                />
-              </g>
-
-              <g clip-path="url(#center-slot-window)">
-                <g
-                  id="cockpit-center-throttles"
-                  class="cockpit-throttles-group"
-                >
-                  <g clip-path="url(#center-throttles-clip)">
-                    <image
-                      href="/assets/aistudio/Unknoeewn_aa27e032.webp"
-                      x="0"
-                      y="0"
-                      width="1376"
-                      height="768"
-                    />
-                  </g>
-                </g>
-              </g>
-
-              <!-- RIGHT CONTROL YOKE -->
-              <g id="cockpit-right-recess" class="cockpit-recess">
-                <path
-                  d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z"
-                  fill="url(#yoke-recess-grad)"
-                />
-
-                <circle
-                  cx="1002"
-                  cy="596"
-                  r="34"
-                  fill="#1d242c"
-                  stroke="#2d3640"
-                  stroke-width="3"
-                />
-
-                <circle
-                  cx="1002"
-                  cy="596"
-                  r="20"
-                  fill="#101419"
-                />
-              </g>
-
-              <g transform="translate(1002, 608)">
-                <g id="cockpit-right-yoke" class="cockpit-yoke-right">
-                  <g
-                    transform="translate(-1002, -608)"
-                    clip-path="url(#right-yoke-clip)"
-                  >
-                    <image
-                      href="/assets/aistudio/Unknoeewn_aa27e032.webp"
-                      x="0"
-                      y="0"
-                      width="1376"
-                      height="768"
-                    />
-                  </g>
-                </g>
-              </g>
-            </svg>
-
-            <!-- Button overlays will be added in the next step -->
+            <!-- Cockpit controls will be added in the next step -->
           </div>
         </main>
       </section>
