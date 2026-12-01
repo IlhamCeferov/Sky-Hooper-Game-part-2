@@ -1,0 +1,43 @@
+:root {
+    --bg: #fff;
+    --dot: #d4d4d4;
+    --airport: #111;
+    --airport-active: #e5484d;
+    --label: #222;
+    --chat-bg: linear-gradient(135deg, #f3c9d3 0%, #e9e4f5 55%, #dcd9f3 100%);
+    --chat-border: #3b8cf5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #14151a; --dot: #3a3b42; --airport: #f2f2f2; --label: #e6e6e6; }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body { background: var(--bg); font-family: system-ui, "Helvetica Neue", Arial, sans-serif; }
+  
+  .layout { display: grid; grid-template-columns: 1fr minmax(300px, 380px); height: 100%; }
+  
+  .map-panel { position: relative; min-width: 0; overflow: hidden; }
+  #map { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; }
+  #map.dragging { cursor: grabbing; }
+  #map .land { fill: var(--dot); }
+  #map .airport { fill: var(--airport); stroke: transparent; stroke-width: 8px; vector-effect: non-scaling-stroke; cursor: pointer; }
+  #map .airport:hover, #map .airport.active { fill: var(--airport-active); }
+  
+  .zoom-controls { position: absolute; left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 6px; }
+  .zoom-controls button {
+    width: 34px; height: 34px; font-size: 18px; line-height: 1; cursor: pointer;
+    border: 1px solid #bbb; border-radius: 6px; background: var(--bg); color: var(--label);
+  }
+  .zoom-controls button:hover { background: rgba(127,127,127,.15); }
+  
+  .tooltip {
+    position: absolute; pointer-events: none; padding: 4px 8px;
+    background: #111; color: #fff; font-size: 12px; border-radius: 4px; white-space: nowrap;
+    transform: translate(-50%, -140%);
+  }
+  
+  .chat-panel { background: var(--chat-bg); border: 3px solid var(--chat-border); border-radius: 4px; margin: 4px; }
+  
+  @media (max-width: 800px) {
+    .layout { grid-template-columns: 1fr; grid-template-rows: 50% 50%; }
+  }

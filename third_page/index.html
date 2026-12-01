@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="map-panel" aria-label="view airport map">
+      <svg id="map" viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="tooltip" class="tooltip" hidden></div>
+      <div class="zoom-controls">
+        <button data-zoom="in" aria-label="Zoom in">+</button>
+        <button data-zoom="out" aria-label="Zoom out">−</button>
+        <button data-zoom="reset" aria-label="Reset" title="Reset">⟲</button>
+      </div>
+    </section>
+
+    <aside class="chat-panel" aria-label="Chat">
+      <!-- chat -->
+    </aside>
+  </main>
+
+  <script src="land-mask.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
