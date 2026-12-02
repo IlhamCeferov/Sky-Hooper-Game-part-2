@@ -71,3 +71,15 @@ textarea {
   width: 100%;
   min-height: 100vh;
 }
+
+/* Media defaults */
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
