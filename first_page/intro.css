@@ -17,6 +17,7 @@ body{
     width: 100%;
     height: 100vh;
     overflow: hidden;
+    transition: opacity 0.5s ease;
     background-image: url("images/sky.jpg");
     background-size: cover;
     background-position: center;
@@ -76,4 +77,33 @@ h1{
         2px 3px 0 #174b80,
         4px 5px 0 #081b30,
         0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.fade-out {
+    opacity: 0;
+}
+
+.group::before,
+.group::after,
+.subtitle::before,
+.subtitle::after {
+    content: "";
+    display: inline-block;
+    width: 80px;
+    height: 14px;
+    margin: 0 15px;
+    vertical-align: middle;
+    background: linear-gradient(to right, transparent, white);
+
+    clip-path: polygon(
+        0 0, 100% 0,
+        96% 30%, 20% 30%,
+        30% 65%, 90% 65%,
+        86% 100%, 45% 100%
+    );
+}
+
+.group::after,
+.subtitle::after {
+    transform: scaleX(-1);
 }
