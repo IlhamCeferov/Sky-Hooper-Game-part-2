@@ -83,3 +83,15 @@ canvas {
 img {
   height: auto;
 }
+
+/* Shared button behavior */
+button {
+  color: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
