@@ -222,3 +222,65 @@
   outline: 3px solid #7dd3fc;
   outline-offset: 5px;
 }
+
+/* ========================================
+   TABLET RESPONSIVE
+======================================== */
+
+@media (max-width: 768px) {
+  .landing-cover-img {
+    object-position: center;
+  }
+
+  .landing-actions {
+    gap: 14px;
+    padding: 0 20px 36px;
+  }
+
+  .btn-guide,
+  .btn-enter-cockpit {
+    min-height: 50px;
+    padding: 0 22px;
+    font-size: 0.82rem;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVE
+======================================== */
+
+@media (max-width: 480px) {
+  .landing-actions {
+    flex-direction: column;
+    gap: 12px;
+    padding: 0 24px 30px;
+  }
+
+  .btn-guide,
+  .btn-enter-cockpit {
+    width: 100%;
+    max-width: 320px;
+    min-height: 52px;
+    font-size: 0.85rem;
+  }
+
+  .landing-fallback-title {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .landing-fallback-subtitle {
+    max-width: 280px;
+    line-height: 1.6;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-guide,
+  .btn-enter-cockpit {
+    transition: none;
+  }
+}
