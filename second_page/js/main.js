@@ -48,7 +48,22 @@ const audioOnIcon = document.getElementById("icon-audio-on");
 const audioOffIcon = document.getElementById("icon-audio-off");
 const audioStatusLabel = document.getElementById("label-audio-status");
 
-let audioEnabled = true;
+const AUDIO_STORAGE_KEY = "skyHooperAudioEnabled";
+
+function loadAudioPreference() {
+  try {
+    const savedPreference = localStorage.getItem(AUDIO_STORAGE_KEY);
+
+    if (savedPreference === "false") return false;
+    if (savedPreference === "true") return true;
+  } catch (error) {
+    console.warn("Could not load audio preference:", error);
+  }
+
+  return true;
+}
+
+let audioEnabled = loadAudioPreference();
 
 
 /* =========================================
@@ -192,18 +207,18 @@ backToCockpitGuideButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   10. AUDIO TOGGLE
+   10. AUDIO INTERFACE
 ========================================= */
 
 function updateAudioInterface() {
-  if (!audioToggleButton) return;
+  if (audioToggleButton) {
+    audioToggleButton.setAttribute("aria-pressed", String(audioEnabled));
 
-  audioToggleButton.setAttribute("aria-pressed", String(audioEnabled));
-
-  audioToggleButton.setAttribute(
-    "aria-label",
-    audioEnabled ? "Turn audio off" : "Turn audio on"
-  );
+    audioToggleButton.setAttribute(
+      "aria-label",
+      audioEnabled ? "Turn audio off" : "Turn audio on"
+    );
+  }
 
   audioOnIcon?.classList.toggle("is-hidden", !audioEnabled);
   audioOffIcon?.classList.toggle("is-hidden", audioEnabled);
@@ -213,9 +228,19 @@ function updateAudioInterface() {
   }
 }
 
+function saveAudioPreference() {
+  try {
+    localStorage.setItem(AUDIO_STORAGE_KEY, String(audioEnabled));
+  } catch (error) {
+    console.warn("Could not save audio preference:", error);
+  }
+}
+
 audioToggleButton?.addEventListener("click", () => {
   audioEnabled = !audioEnabled;
+
   updateAudioInterface();
+  saveAudioPreference();
 });
 
 
