@@ -1,3 +1,4 @@
+
 /* =========================================
    1. SCREEN ELEMENTS
 ========================================= */
@@ -39,7 +40,19 @@ const backToCockpitGuideButton = document.getElementById("btn-back-to-cockpit-gu
 
 
 /* =========================================
-   3. SCREEN NAVIGATION
+   3. AUDIO ELEMENTS
+========================================= */
+
+const audioToggleButton = document.getElementById("btn-toggle-audio");
+const audioOnIcon = document.getElementById("icon-audio-on");
+const audioOffIcon = document.getElementById("icon-audio-off");
+const audioStatusLabel = document.getElementById("label-audio-status");
+
+let audioEnabled = true;
+
+
+/* =========================================
+   4. SCREEN NAVIGATION
 ========================================= */
 
 function showScreen(screenToShow) {
@@ -64,7 +77,7 @@ function showScreen(screenToShow) {
 
 
 /* =========================================
-   4. GAME NAVIGATION
+   5. GAME NAVIGATION
 ========================================= */
 
 function enterGame(mode) {
@@ -125,7 +138,7 @@ returnButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   5. GUIDE MODAL FUNCTIONS
+   6. GUIDE MODAL FUNCTIONS
 ========================================= */
 
 function openGuide(modal) {
@@ -144,7 +157,7 @@ function closeGuide(modal) {
 
 
 /* =========================================
-   6. FLIGHT GUIDE
+   7. FLIGHT GUIDE
 ========================================= */
 
 openFlightGuideButton?.addEventListener("click", () => {
@@ -161,7 +174,7 @@ gotItFlightGuideButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   7. STARTER GUIDE
+   8. STARTER GUIDE
 ========================================= */
 
 openStarterGuideButton?.addEventListener("click", () => {
@@ -178,7 +191,39 @@ backToCockpitGuideButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   8. KEYBOARD INTERACTIONS
+   9. AUDIO TOGGLE
+========================================= */
+
+function updateAudioInterface() {
+  if (!audioToggleButton) return;
+
+  audioToggleButton.setAttribute("aria-pressed", String(audioEnabled));
+  audioToggleButton.setAttribute(
+    "aria-label",
+    audioEnabled ? "Turn audio off" : "Turn audio on"
+  );
+
+  if (audioOnIcon) {
+    audioOnIcon.classList.toggle("is-hidden", !audioEnabled);
+  }
+
+  if (audioOffIcon) {
+    audioOffIcon.classList.toggle("is-hidden", audioEnabled);
+  }
+
+  if (audioStatusLabel) {
+    audioStatusLabel.textContent = audioEnabled ? "Audio On" : "Audio Off";
+  }
+}
+
+audioToggleButton?.addEventListener("click", () => {
+  audioEnabled = !audioEnabled;
+  updateAudioInterface();
+});
+
+
+/* =========================================
+   10. KEYBOARD INTERACTIONS
 ========================================= */
 
 document.addEventListener("keydown", (event) => {
@@ -190,12 +235,12 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =========================================
-   9. INITIAL STATE
+   11. INITIAL STATE
 ========================================= */
 
-// Close guides when the page loads
 closeGuide(flightGuideModal);
 closeGuide(starterGuideModal);
 
-// Show the landing page first
+updateAudioInterface();
+
 showScreen(landingScreen);
