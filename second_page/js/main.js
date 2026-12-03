@@ -92,32 +92,22 @@ function enterGame(mode) {
   showScreen(gameScreen);
 }
 
-
-// Landing page -> Cockpit
 enterCockpitButton?.addEventListener("click", () => {
   showScreen(cockpitScreen);
 });
 
-
-// Cockpit -> New game
 startButton?.addEventListener("click", () => {
   enterGame("New Flight");
 });
 
-
-// Cockpit -> Continue
 continueButton?.addEventListener("click", () => {
   enterGame("Continue (prototype)");
 });
 
-
-// Cockpit -> Landing page
 quitButton?.addEventListener("click", () => {
   showScreen(landingScreen);
 });
 
-
-// Mobile navigation
 mobileStartButton?.addEventListener("click", () => {
   enterGame("New Flight");
 });
@@ -130,8 +120,6 @@ mobileQuitButton?.addEventListener("click", () => {
   showScreen(landingScreen);
 });
 
-
-// Game -> Cockpit
 returnButton?.addEventListener("click", () => {
   showScreen(cockpitScreen);
 });
@@ -191,25 +179,34 @@ backToCockpitGuideButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   9. AUDIO TOGGLE
+   9. CLOSE MODALS BY CLICKING BACKGROUND
+========================================= */
+
+[flightGuideModal, starterGuideModal].forEach((modal) => {
+  modal?.addEventListener("click", (event) => {
+    if (event.target === modal) {
+      closeGuide(modal);
+    }
+  });
+});
+
+
+/* =========================================
+   10. AUDIO TOGGLE
 ========================================= */
 
 function updateAudioInterface() {
   if (!audioToggleButton) return;
 
   audioToggleButton.setAttribute("aria-pressed", String(audioEnabled));
+
   audioToggleButton.setAttribute(
     "aria-label",
     audioEnabled ? "Turn audio off" : "Turn audio on"
   );
 
-  if (audioOnIcon) {
-    audioOnIcon.classList.toggle("is-hidden", !audioEnabled);
-  }
-
-  if (audioOffIcon) {
-    audioOffIcon.classList.toggle("is-hidden", audioEnabled);
-  }
+  audioOnIcon?.classList.toggle("is-hidden", !audioEnabled);
+  audioOffIcon?.classList.toggle("is-hidden", audioEnabled);
 
   if (audioStatusLabel) {
     audioStatusLabel.textContent = audioEnabled ? "Audio On" : "Audio Off";
@@ -223,7 +220,7 @@ audioToggleButton?.addEventListener("click", () => {
 
 
 /* =========================================
-   10. KEYBOARD INTERACTIONS
+   11. KEYBOARD INTERACTIONS
 ========================================= */
 
 document.addEventListener("keydown", (event) => {
@@ -235,7 +232,7 @@ document.addEventListener("keydown", (event) => {
 
 
 /* =========================================
-   11. INITIAL STATE
+   12. INITIAL STATE
 ========================================= */
 
 closeGuide(flightGuideModal);
