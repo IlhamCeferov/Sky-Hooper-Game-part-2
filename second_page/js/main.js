@@ -1,268 +1,157 @@
 
-/* =========================================
-   1. SCREEN ELEMENTS
-========================================= */
+import {initCockpitMenu} from './cockpit.js';
+import {initGameScreen} from './game.js';
+import {initLandingPage} from './landing.js';
+import {createNavigator} from './navigation.js';
+import {loadSaveFromBackend, loadSavedFlight, persistSavedFlight} from './save.js';
+import {soundFx} from './sound.js';
 
-const landingScreen = document.getElementById("screen-first-page");
-const cockpitScreen = document.getElementById("screen-cockpit-menu");
-const gameScreen = document.getElementById("screen-game-prototype");
+/**
+ * Coordinates global application state, modals, audio, saves, and screen navigation.
+ */
+export function createApp() {
+  const state = {
+    savedFlight: loadSavedFlight(),
+    sessionMode: 'start',
+    audioEnabled: false,
+  };
 
-const enterCockpitButton = document.getElementById("btn-enter-cockpit");
+  const starterModal = document.getElementById('modal-starter-guide');
+  const starterCloseBtns = [
+    document.getElementById('btn-close-starter-guide'),
+    document.getElementById('btn-back-to-cockpit-guide'),
+  ].filter(Boolean);
+  const copyButtons = document.querySelectorAll('[data-copy-target]');
 
-const startButton = document.getElementById("btn-cockpit-start");
-const continueButton = document.getElementById("btn-cockpit-continue");
-const quitButton = document.getElementById("btn-cockpit-quit");
+  let landingController;
+  let cockpitController;
+  let gameController;
 
-const mobileStartButton = document.getElementById("btn-mobile-start");
-const mobileContinueButton = document.getElementById("btn-mobile-continue");
-const mobileQuitButton = document.getElementById("btn-mobile-quit");
-
-const returnButton = document.getElementById("btn-return-cockpit");
-
-const gameFallbackMode = document.getElementById("game-fallback-mode");
-const gameSessionLabel = document.getElementById("game-session-label");
-
-
-/* =========================================
-   2. GUIDE ELEMENTS
-========================================= */
-
-const flightGuideModal = document.getElementById("modal-flight-guide");
-const starterGuideModal = document.getElementById("modal-starter-guide");
-
-const openFlightGuideButton = document.getElementById("btn-open-flight-guide");
-const closeFlightGuideButton = document.getElementById("btn-close-flight-guide");
-const gotItFlightGuideButton = document.getElementById("btn-got-it-flight-guide");
-
-const openStarterGuideButton = document.getElementById("btn-open-starter-guide");
-const closeStarterGuideButton = document.getElementById("btn-close-starter-guide");
-const backToCockpitGuideButton = document.getElementById("btn-back-to-cockpit-guide");
-
-
-/* =========================================
-   3. AUDIO ELEMENTS
-========================================= */
-
-const audioToggleButton = document.getElementById("btn-toggle-audio");
-const audioOnIcon = document.getElementById("icon-audio-on");
-const audioOffIcon = document.getElementById("icon-audio-off");
-const audioStatusLabel = document.getElementById("label-audio-status");
-
-const AUDIO_STORAGE_KEY = "skyHooperAudioEnabled";
-
-function loadAudioPreference() {
-  try {
-    const savedPreference = localStorage.getItem(AUDIO_STORAGE_KEY);
-
-    if (savedPreference === "false") return false;
-    if (savedPreference === "true") return true;
-  } catch (error) {
-    console.warn("Could not load audio preference:", error);
-  }
-
-  return true;
-}
-
-let audioEnabled = loadAudioPreference();
-
-
-/* =========================================
-   4. SCREEN NAVIGATION
-========================================= */
-
-function showScreen(screenToShow) {
-  const screens = [
-    landingScreen,
-    cockpitScreen,
-    gameScreen
-  ];
-
-  screens.forEach((screen) => {
-    if (!screen) return;
-
-    screen.classList.add("is-hidden");
-    screen.setAttribute("aria-hidden", "true");
+  const navigator = createNavigator({
+    screens: {
+      FIRST_PAGE: document.getElementById('screen-first-page'),
+      TITLE_MENU: document.getElementById('screen-cockpit-menu'),
+      PLAYING: document.getElementById('screen-game-prototype'),
+    },
+    onScreenEnter(screenName) {
+      if (screenName === 'FIRST_PAGE' && landingController) {
+        landingController.reset();
+      } else if (screenName === 'TITLE_MENU' && cockpitController) {
+        cockpitController.reset();
+        cockpitController.updateSavedFlight(state.savedFlight);
+      }
+    },
   });
 
-  if (!screenToShow) return;
-
-  screenToShow.classList.remove("is-hidden");
-  screenToShow.setAttribute("aria-hidden", "false");
-}
-
-
-/* =========================================
-   5. GAME NAVIGATION
-========================================= */
-
-function enterGame(mode) {
-  if (gameFallbackMode) {
-    gameFallbackMode.textContent = `Session mode: ${mode}`;
+  function openStarterGuide() {
+    if (!starterModal) return;
+    starterModal.classList.add('is-open');
+    starterModal.setAttribute('aria-hidden', 'false');
   }
 
-  if (gameSessionLabel) {
-    gameSessionLabel.textContent = mode;
+  function closeStarterGuide() {
+    if (!starterModal) return;
+    starterModal.classList.remove('is-open');
+    starterModal.setAttribute('aria-hidden', 'true');
   }
 
-  showScreen(gameScreen);
-}
+  starterCloseBtns.forEach((btn) => {
+    btn.addEventListener('click', closeStarterGuide);
+  });
 
-enterCockpitButton?.addEventListener("click", () => {
-  showScreen(cockpitScreen);
-});
+  if (starterModal) {
+    starterModal.addEventListener('click', (event) => {
+      if (event.target === starterModal) {
+        closeStarterGuide();
+      }
+    });
+  }
 
-startButton?.addEventListener("click", () => {
-  enterGame("New Flight");
-});
+  copyButtons.forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const targetId = btn.getAttribute('data-copy-target');
+      const sourceEl = targetId ? document.getElementById(targetId) : null;
+      if (!sourceEl) return;
 
-continueButton?.addEventListener("click", () => {
-  enterGame("Continue (prototype)");
-});
+      try {
+        await window.navigator.clipboard.writeText(sourceEl.textContent || '');
+        const label = btn.querySelector('.copy-label');
+        if (label) {
+          const original = label.textContent;
+          label.textContent = 'Copied';
+          window.setTimeout(() => {
+            label.textContent = original || 'Copy';
+          }, 1800);
+        }
+      } catch {
+        // Ignore clipboard permissions error cleanly
+      }
+    });
+  });
 
-quitButton?.addEventListener("click", () => {
-  showScreen(landingScreen);
-});
+  landingController = initLandingPage({
+    onEnterCockpit() {
+      navigator.navigateTo('TITLE_MENU');
+    },
+  });
 
-mobileStartButton?.addEventListener("click", () => {
-  enterGame("New Flight");
-});
+  gameController = initGameScreen({
+    onSaveAndReturnToCockpit(snapshot) {
+      state.savedFlight = persistSavedFlight(snapshot);
+      navigator.navigateTo('TITLE_MENU');
+    },
+  });
 
-mobileContinueButton?.addEventListener("click", () => {
-  enterGame("Continue (prototype)");
-});
+  cockpitController = initCockpitMenu({
+    onStartNewGame() {
+      state.sessionMode = 'start';
+      gameController.configureSession({
+        sessionMode: 'start',
+        savedFlight: null,
+      });
+      navigator.navigateTo('PLAYING');
+    },
+    onContinueGame() {
+      const latest = loadSavedFlight();
+      state.savedFlight = latest;
+      state.sessionMode = 'continue';
+      gameController.configureSession({
+        sessionMode: 'continue',
+        savedFlight: latest,
+      });
+      navigator.navigateTo('PLAYING');
+    },
+    onQuitToFirstPage() {
+      navigator.navigateTo('FIRST_PAGE');
+    },
+    onToggleAudio() {
+      state.audioEnabled = soundFx.setEnabled(!state.audioEnabled);
+      cockpitController.setAudioUI(state.audioEnabled);
+    },
+    onOpenStarterGuide: openStarterGuide,
+  });
 
-mobileQuitButton?.addEventListener("click", () => {
-  showScreen(landingScreen);
-});
+  cockpitController.setAudioUI(state.audioEnabled);
+  cockpitController.updateSavedFlight(state.savedFlight);
 
-returnButton?.addEventListener("click", () => {
-  showScreen(cockpitScreen);
-});
-
-
-/* =========================================
-   6. GUIDE MODAL FUNCTIONS
-========================================= */
-
-function openGuide(modal) {
-  if (!modal) return;
-
-  modal.hidden = false;
-  modal.setAttribute("aria-hidden", "false");
-}
-
-function closeGuide(modal) {
-  if (!modal) return;
-
-  modal.hidden = true;
-  modal.setAttribute("aria-hidden", "true");
-}
-
-
-/* =========================================
-   7. FLIGHT GUIDE
-========================================= */
-
-openFlightGuideButton?.addEventListener("click", () => {
-  openGuide(flightGuideModal);
-});
-
-closeFlightGuideButton?.addEventListener("click", () => {
-  closeGuide(flightGuideModal);
-});
-
-gotItFlightGuideButton?.addEventListener("click", () => {
-  closeGuide(flightGuideModal);
-});
-
-
-/* =========================================
-   8. STARTER GUIDE
-========================================= */
-
-openStarterGuideButton?.addEventListener("click", () => {
-  openGuide(starterGuideModal);
-});
-
-closeStarterGuideButton?.addEventListener("click", () => {
-  closeGuide(starterGuideModal);
-});
-
-backToCockpitGuideButton?.addEventListener("click", () => {
-  closeGuide(starterGuideModal);
-});
-
-
-/* =========================================
-   9. CLOSE MODALS BY CLICKING BACKGROUND
-========================================= */
-
-[flightGuideModal, starterGuideModal].forEach((modal) => {
-  modal?.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeGuide(modal);
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (starterModal && starterModal.classList.contains('is-open')) {
+      closeStarterGuide();
+    } else if (landingController && landingController.isFlightGuideOpen()) {
+      landingController.closeFlightGuide();
+    } else if (navigator.getCurrentScreen() === 'PLAYING') {
+      navigator.navigateTo('TITLE_MENU');
     }
   });
-});
 
+  // Sync any saved flight from Flask backend if running
+  loadSaveFromBackend().then((backendFlight) => {
+    if (backendFlight) {
+      state.savedFlight = backendFlight;
+      cockpitController.updateSavedFlight(backendFlight);
+    }
+  });
 
-/* =========================================
-   10. AUDIO INTERFACE
-========================================= */
-
-function updateAudioInterface() {
-  if (audioToggleButton) {
-    audioToggleButton.setAttribute("aria-pressed", String(audioEnabled));
-
-    audioToggleButton.setAttribute(
-      "aria-label",
-      audioEnabled ? "Turn audio off" : "Turn audio on"
-    );
-  }
-
-  audioOnIcon?.classList.toggle("is-hidden", !audioEnabled);
-  audioOffIcon?.classList.toggle("is-hidden", audioEnabled);
-
-  if (audioStatusLabel) {
-    audioStatusLabel.textContent = audioEnabled ? "Audio On" : "Audio Off";
-  }
+  navigator.showImmediate('FIRST_PAGE');
 }
-
-function saveAudioPreference() {
-  try {
-    localStorage.setItem(AUDIO_STORAGE_KEY, String(audioEnabled));
-  } catch (error) {
-    console.warn("Could not save audio preference:", error);
-  }
-}
-
-audioToggleButton?.addEventListener("click", () => {
-  audioEnabled = !audioEnabled;
-
-  updateAudioInterface();
-  saveAudioPreference();
-});
-
-
-/* =========================================
-   11. KEYBOARD INTERACTIONS
-========================================= */
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeGuide(flightGuideModal);
-    closeGuide(starterGuideModal);
-  }
-});
-
-
-/* =========================================
-   12. INITIAL STATE
-========================================= */
-
-closeGuide(flightGuideModal);
-closeGuide(starterGuideModal);
-
-updateAudioInterface();
-
-showScreen(landingScreen);
