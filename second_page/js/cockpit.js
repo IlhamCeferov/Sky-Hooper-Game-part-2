@@ -57,9 +57,16 @@ export function initCockpitMenu({
   let launchTimer = null;
 
   const cloudController = attachDriftingClouds(cloudsCanvas, {
-    mode: 'windshieldOverlay',
+    mode: 'cockpitWindow',
     speedMultiplier: 1.15,
   });
+
+  if (skyImg && backdropFallback) {
+    skyImg.addEventListener('error', () => {
+      skyImg.classList.add('is-hidden');
+      backdropFallback.classList.remove('is-hidden');
+    });
+  }
 
   if (backdropImg && backdropFallback) {
     backdropImg.addEventListener('error', () => {
