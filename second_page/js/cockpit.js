@@ -293,6 +293,7 @@ export function initCockpitMenu({
     if (pageEl) pageEl.classList.remove('is-transitioning');
     if (veilEl) veilEl.classList.remove('is-launching', 'is-exiting');
     cloudController.setSpeedMultiplier(1.15);
+    cloudController.refresh();
     applyEngagedVisuals(null);
     applyStageTransform();
   }
