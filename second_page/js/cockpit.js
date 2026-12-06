@@ -108,7 +108,7 @@ export function initCockpitMenu({
     const tx = isCompactPortrait ? 0 : parallax.x;
     const ty = (isCompactPortrait ? 0 : parallax.y) + launchLiftY;
 
-    stageEl.style.transform = \`translate3d(\${tx}px, \${ty}px, 0) scale(\${stageScale * launchScaleBoost}) rotate(\${launchBankDeg}deg)\`;
+    stageEl.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${stageScale * launchScaleBoost}) rotate(${launchBankDeg}deg)`;
     stageEl.style.opacity = isTransitioning ? '0' : '1';
   }
 
@@ -267,13 +267,13 @@ export function initCockpitMenu({
       continueBtn.setAttribute(
         'aria-label',
         savedFlight
-          ? \`Continue saved flight at \${savedFlight.altitudeFt} feet\`
+          ? `Continue saved flight at ${savedFlight.altitudeFt} feet`
           : 'Continue flight',
       );
     }
     if (mobileContinueBtn) {
       mobileContinueBtn.textContent = savedFlight
-        ? \`Continue (\${savedFlight.waypointsCleared} Waypoints)\`
+        ? `Continue (${savedFlight.waypointsCleared} Waypoints)`
         : 'Continue';
     }
   }

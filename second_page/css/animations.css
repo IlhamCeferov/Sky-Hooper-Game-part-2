@@ -1,236 +1,69 @@
-
-/* ========================================
-   SKY HOOPER - ANIMATIONS
-======================================== */
-
-/* ========================================
-   CLOUD MOVEMENT
-======================================== */
-
-.cockpit-clouds-layer {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+@keyframes glowBreathe {
+  0%,
+  100% {
+    opacity: 0.48;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.04);
+  }
 }
 
-.cockpit-clouds-layer canvas {
-  width: 100%;
-  height: 100%;
+@keyframes cloudBandDrift {
+  0% {
+    transform: translate3d(-6%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0);
+  }
+  100% {
+    transform: translate3d(-6%, 0, 0);
+  }
+}
+
+.animate-glow-breathe {
+  animation: glowBreathe 2.8s var(--ease-out-expo) infinite;
 }
 
 .animate-cloud-band {
-  animation: cloud-drift 35s linear infinite;
+  animation: cloudBandDrift 34s ease-in-out infinite;
 }
 
-.cockpit-cloud-band {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.06),
-    transparent
-  );
-  background-size: 200% 100%;
-}
-
-@keyframes cloud-drift {
-  from {
-    transform: translateX(-8%);
-  }
-
-  to {
-    transform: translateX(8%);
-  }
-}
-
-/* ========================================
-   COCKPIT LIGHTING
-======================================== */
-
-.cockpit-gauge-glow {
-  position: absolute;
-  z-index: 5;
-  width: 90px;
-  height: 90px;
-  border-radius: 50%;
-  pointer-events: none;
-  opacity: 0.45;
-  filter: blur(18px);
-  animation: gauge-pulse 3s ease-in-out infinite;
-}
-
-.cockpit-gauge-glow--start {
-  background: rgba(52, 211, 153, 0.45);
-}
-
-.cockpit-gauge-glow--quit {
-  background: rgba(244, 63, 94, 0.4);
-  animation-delay: 1.5s;
-}
-
-@keyframes gauge-pulse {
-  0%,
-  100% {
-    opacity: 0.25;
-    transform: scale(0.9);
-  }
-
-  50% {
-    opacity: 0.65;
-    transform: scale(1.12);
-  }
-}
-
-/* ========================================
-   BUTTON HALO AND RING
-======================================== */
-
-.cockpit-btn-halo {
-  position: absolute;
-  inset: -8px;
-  z-index: -1;
-  border-radius: 12px;
-  opacity: 0;
-  filter: blur(12px);
-  transition: opacity 250ms ease;
-}
-
-.cockpit-btn-ring {
-  position: absolute;
-  inset: 4px;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  opacity: 0.25;
-  pointer-events: none;
-  transition:
-    inset 200ms ease,
-    opacity 200ms ease;
-}
-
-.cockpit-throttle-ring {
-  position: absolute;
-  inset: 4px;
-  border: 1px solid currentColor;
-  border-radius: 5px;
-  opacity: 0.3;
-  pointer-events: none;
-  transition:
-    transform 200ms ease,
-    opacity 200ms ease;
-}
-
-.cockpit-btn:hover .cockpit-btn-halo {
-  opacity: 0.6;
-}
-
-.cockpit-btn:hover .cockpit-btn-ring {
-  inset: 1px;
-  opacity: 0.65;
-}
-
-.cockpit-btn:hover .cockpit-throttle-ring {
-  transform: translateY(3px);
-  opacity: 0.7;
-}
-
-.cockpit-btn-label {
+/* Page View Transitions */
+.page-screen {
   position: relative;
-  z-index: 1;
+  min-height: 100vh;
+  width: 100%;
+  opacity: 1;
+  transform: scale(1);
+  transition:
+    opacity 440ms var(--ease-launch),
+    transform 460ms var(--ease-launch);
 }
 
-/* ========================================
-   PHYSICAL CONTROL MOVEMENT
-======================================== */
-
-/* Left yoke - START */
-
-.cockpit-stage:has(.cockpit-btn--start:hover) .cockpit-yoke-left,
-.cockpit-stage:has(.cockpit-btn--start:active) .cockpit-yoke-left {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: yoke-left-turn 450ms ease-in-out;
+.page-screen--entering {
+  opacity: 0;
+  transform: scale(1.04);
 }
 
-/* Right yoke - QUIT */
-
-.cockpit-stage:has(.cockpit-btn--quit:hover) .cockpit-yoke-right,
-.cockpit-stage:has(.cockpit-btn--quit:active) .cockpit-yoke-right {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: yoke-right-turn 450ms ease-in-out;
+.page-screen--exiting {
+  opacity: 0;
+  transform: scale(0.98);
+  pointer-events: none;
 }
-
-/* Center throttles - CONTINUE */
-
-.cockpit-stage:has(.cockpit-btn--continue:hover) .cockpit-throttles-group,
-.cockpit-stage:has(.cockpit-btn--continue:active) .cockpit-throttles-group {
-  animation: throttle-pull 450ms ease-in-out;
-}
-
-@keyframes yoke-left-turn {
-  0% {
-    rotate: 0deg;
-  }
-
-  50% {
-    rotate: -9deg;
-  }
-
-  100% {
-    rotate: 0deg;
-  }
-}
-
-@keyframes yoke-right-turn {
-  0% {
-    rotate: 0deg;
-  }
-
-  50% {
-    rotate: 9deg;
-  }
-
-  100% {
-    rotate: 0deg;
-  }
-}
-
-@keyframes throttle-pull {
-  0% {
-    translate: 0 0;
-  }
-
-  50% {
-    translate: 0 12px;
-  }
-
-  100% {
-    translate: 0 0;
-  }
-}
-
-/* ========================================
-   SCREEN TRANSITION
-======================================== */
-
-.cockpit-veil {
-  transition: opacity 350ms ease;
-}
-
-/* ========================================
-   REDUCED MOTION ACCESSIBILITY
-======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
+  .animate-glow-breathe,
+  .animate-cloud-band {
+    animation: none !important;
+  }
+
+  .page-screen,
+  .modal-backdrop,
+  .modal-panel,
+  .cockpit-stage,
+  .cockpit-veil {
+    transition-duration: 10ms !important;
   }
 }
