@@ -1,290 +1,464 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sky Hooper — Flight Game Start Screen</title>
-  <meta name="description" content="Interactive aircraft cockpit game start menu with animated hover glow controls and drifting sky atmosphere." />
-  <meta property="og:title" content="Sky Hooper — Flight Game Start Screen" />
-  <meta property="og:description" content="Interactive aircraft cockpit game start menu with animated hover glow controls and drifting sky atmosphere." />
-  <meta property="og:type" content="website" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="/css/style.css" />
-  <link rel="stylesheet" href="/css/animations.css" />
-  <link rel="stylesheet" href="/css/landing.css" />
-  <link rel="stylesheet" href="/css/cockpit.css" />
-  <link rel="stylesheet" href="/css/game.css" />
-</head>
-
-<body>
-  <div id="app" class="app-shell">
-
-    <!-- LANDING PAGE -->
-    <section id="screen-first-page" class="page-screen landing-page" aria-label="Sky Hooper start page">
-      <div class="landing-artwork">
-        <img
-          id="landing-cover-img"
-          src="/assets/aistudio/4e995c11d5d8f00cf4ac04fb7654160bee572218e4a8fe45_d81cea3b.jpg"
-          alt="Sky Hooper cover screen"
-          referrerpolicy="no-referrer"
-          class="landing-cover-img"
-        />
-
-        <div id="landing-fallback" class="landing-fallback is-hidden">
-          <h1 class="landing-fallback-title">Sky Hooper</h1>
-          <p class="landing-fallback-subtitle">Simulator 2026 Realistic Geographical</p>
-        </div>
-
-        <div class="landing-clouds" aria-hidden="true">
-          <canvas id="landing-clouds-canvas"></canvas>
-        </div>
-        <div class="landing-scrim" aria-hidden="true"></div>
-      </div>
-
-      <div class="landing-actions">
-        <button id="btn-open-flight-guide" type="button" class="btn-guide">
-          <svg class="icon-svg text-sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-            <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-          </svg>
-          <span>Flight Guide</span>
-        </button>
-
-        <button id="btn-enter-cockpit" type="button" class="btn-enter-cockpit">
-          <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 22h20" />
-            <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" />
-          </svg>
-          <span>Enter Cockpit</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- COCKPIT MENU -->
-    <section id="screen-cockpit-menu" class="page-screen cockpit-page is-hidden" aria-label="Cockpit control cabin">
-      <header class="cockpit-header">
-        <span class="cockpit-brand">Sky Hooper</span>
-
-        <div class="cockpit-header-actions">
-          <button id="btn-toggle-audio" type="button" aria-label="Enable cockpit audio" class="btn-header-audio">
-            <svg id="icon-audio-on" class="icon-svg is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-            </svg>
-
-            <svg id="icon-audio-off" class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 6 9 2 9 2 15 6 15 11 19 11 5" />
-              <line x1="22" x2="16" y1="9" y2="15" />
-              <line x1="16" x2="22" y1="9" y2="15" />
-            </svg>
-
-            <span id="label-audio-status">Audio Off</span>
-          </button>
-
-          <button id="btn-open-starter-guide" type="button" class="btn-header-guide">
-            <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="m18 16 4-4-4-4" />
-              <path d="m6 8-4 4 4 4" />
-              <path d="m14.5 4-5 16" />
-            </svg>
-            <span>Starter Guide</span>
-          </button>
-        </div>
-      </header>
-
-      <main class="cockpit-main">
-        <div id="cockpit-stage" class="cockpit-stage">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sky Hooper — Flight Game Start Screen</title>
+    <meta
+      name="description"
+      content="Interactive aircraft cockpit game start menu with animated hover glow controls and drifting sky atmosphere."
+    />
+    <meta property="og:title" content="Sky Hooper — Flight Game Start Screen" />
+    <meta
+      property="og:description"
+      content="Interactive aircraft cockpit game start menu with animated hover glow controls and drifting sky atmosphere."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/animations.css" />
+    <link rel="stylesheet" href="/css/landing.css" />
+    <link rel="stylesheet" href="/css/cockpit.css" />
+    <link rel="stylesheet" href="/css/game.css" />
+  </head>
+  <body>
+    <div id="app" class="app-shell">
+      <!-- 1. FIRST PAGE (Cover & Flight Guide) -->
+      <section id="screen-first-page" class="page-screen landing-page" aria-label="Sky Hooper start page">
+        <div class="landing-artwork">
           <img
-            id="cockpit-backdrop-img"
-            src="/assets/aistudio/Unknoeewn_aa27e032.webp"
-            alt="Aircraft cockpit view looking out over cumulus clouds with START, CONTINUE, and QUIT controls"
+            id="landing-cover-img"
+            src="/assets/media/4e995c11d5d8f00cf4ac04fb7654160bee572218e4a8fe45_d81cea3b.jpg"
+            alt="Sky Hooper cover screen"
             referrerpolicy="no-referrer"
-            class="cockpit-backdrop-img"
+            class="landing-cover-img"
           />
+          <div id="landing-fallback" class="landing-fallback is-hidden">
+            <h1 class="landing-fallback-title">Sky Hooper</h1>
+            <p class="landing-fallback-subtitle">Simulator 2026 Realistic Geographical</p>
+          </div>
 
-          <div id="cockpit-backdrop-fallback" class="cockpit-backdrop-fallback is-hidden"></div>
-
-          <!-- SVG COCKPIT CONTROLS -->
-          <svg id="cockpit-stage-svg" viewBox="0 0 1376 768" aria-hidden="true" class="cockpit-stage-svg">
-            <defs>
-              <clipPath id="cockpit-windshields-clip">
-                <path d="M 30 34 Q 325 90 644 114 L 642 426 Q 400 434 166 446 Q 92 250 30 34 Z" />
-                <path d="M 728 114 Q 1048 90 1344 34 Q 1280 250 1208 446 Q 974 434 732 426 Z" />
-              </clipPath>
-
-              <clipPath id="left-yoke-clip">
-                <path d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z" />
-              </clipPath>
-
-              <clipPath id="right-yoke-clip">
-                <path d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z" />
-              </clipPath>
-
-              <clipPath id="center-throttles-clip">
-                <path d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z" />
-              </clipPath>
-
-              <clipPath id="center-slot-window">
-                <rect x="598" y="512" width="176" height="142" rx="6" />
-              </clipPath>
-
-              <radialGradient id="yoke-recess-grad" cx="50%" cy="45%" r="60%">
-                <stop offset="0%" stop-color="#141a20" />
-                <stop offset="65%" stop-color="#0f1419" />
-                <stop offset="100%" stop-color="#1a2027" />
-              </radialGradient>
-
-              <linearGradient id="throttle-console-grad" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#323840" />
-                <stop offset="50%" stop-color="#262c33" />
-                <stop offset="100%" stop-color="#1b2026" />
-              </linearGradient>
-            </defs>
-
-            <!-- Clouds in cockpit windows -->
-            <g clip-path="url(#cockpit-windshields-clip)">
-              <foreignObject x="0" y="0" width="1376" height="470">
-                <div class="cockpit-clouds-layer">
-                  <canvas id="cockpit-clouds-canvas"></canvas>
-                  <div class="cockpit-cloud-band animate-cloud-band"></div>
-                </div>
-              </foreignObject>
-            </g>
-
-            <!-- Left yoke -->
-            <g id="cockpit-left-recess" class="cockpit-recess">
-              <path d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z" fill="url(#yoke-recess-grad)" />
-              <circle cx="372" cy="596" r="34" fill="#1d242c" stroke="#2d3640" stroke-width="3" />
-              <circle cx="372" cy="596" r="20" fill="#101419" />
-            </g>
-
-            <g transform="translate(372, 608)">
-              <g id="cockpit-left-yoke" class="cockpit-yoke-left">
-                <g transform="translate(-372, -608)" clip-path="url(#left-yoke-clip)">
-                  <image href="/assets/aistudio/Unknoeewn_aa27e032.webp" x="0" y="0" width="1376" height="768" />
-                </g>
-              </g>
-            </g>
-
-            <!-- Center throttle levers -->
-            <g id="cockpit-center-recess" class="cockpit-recess">
-              <path d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z" fill="url(#throttle-console-grad)" />
-              <rect x="634" y="534" width="24" height="114" rx="4" fill="#0d1015" />
-              <rect x="706" y="538" width="24" height="110" rx="4" fill="#0d1015" />
-            </g>
-
-            <g clip-path="url(#center-slot-window)">
-              <g id="cockpit-center-throttles" class="cockpit-throttles-group">
-                <g clip-path="url(#center-throttles-clip)">
-                  <image href="/assets/aistudio/Unknoeewn_aa27e032.webp" x="0" y="0" width="1376" height="768" />
-                </g>
-              </g>
-            </g>
-
-            <!-- Right yoke -->
-            <g id="cockpit-right-recess" class="cockpit-recess">
-              <path d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z" fill="url(#yoke-recess-grad)" />
-              <circle cx="1002" cy="596" r="34" fill="#1d242c" stroke="#2d3640" stroke-width="3" />
-              <circle cx="1002" cy="596" r="20" fill="#101419" />
-            </g>
-
-            <g transform="translate(1002, 608)">
-              <g id="cockpit-right-yoke" class="cockpit-yoke-right">
-                <g transform="translate(-1002, -608)" clip-path="url(#right-yoke-clip)">
-                  <image href="/assets/aistudio/Unknoeewn_aa27e032.webp" x="0" y="0" width="1376" height="768" />
-                </g>
-              </g>
-            </g>
-          </svg>
-
-          <!-- START control glow -->
-          <div
-            id="gauge-glow-start"
-            class="cockpit-gauge-glow cockpit-gauge-glow--start"
-            aria-hidden="true"
-          ></div>
-
-          <!-- QUIT control glow -->
-          <div
-            id="gauge-glow-quit"
-            class="cockpit-gauge-glow cockpit-gauge-glow--quit"
-            aria-hidden="true"
-          ></div>
-
-          <!-- START control -->
-          <button
-            id="btn-cockpit-start"
-            type="button"
-            aria-label="Start new flight game"
-            class="cockpit-btn cockpit-btn--start"
-          >
-            <span class="cockpit-btn-halo" aria-hidden="true"></span>
-            <span class="cockpit-btn-ring" aria-hidden="true"></span>
-            <span class="cockpit-btn-label">START</span>
-          </button>
-
-          <!-- CONTINUE control -->
-          <button
-            id="btn-cockpit-continue"
-            type="button"
-            aria-label="Continue flight"
-            class="cockpit-btn cockpit-btn--continue"
-          >
-            <span class="cockpit-btn-halo" aria-hidden="true"></span>
-            <span class="cockpit-throttle-ring" aria-hidden="true"></span>
-            <span class="cockpit-btn-label">CONTINUE</span>
-          </button>
-
-          <!-- QUIT control -->
-          <button
-            id="btn-cockpit-quit"
-            type="button"
-            aria-label="Quit to first page"
-            class="cockpit-btn cockpit-btn--quit"
-          >
-            <span class="cockpit-btn-halo" aria-hidden="true"></span>
-            <span class="cockpit-btn-ring" aria-hidden="true"></span>
-            <span class="cockpit-btn-label">QUIT</span>
-          </button>
-
-          <!-- MOBILE COCKPIT NAVIGATION -->
-          <nav id="cockpit-mobile-nav" aria-label="Cockpit main menu" class="cockpit-mobile-nav is-hidden">
-            <button
-              id="btn-mobile-start"
-              type="button"
-              class="cockpit-mobile-btn cockpit-mobile-btn--start"
-            >
-              Start Game
-            </button>
-
-            <button
-              id="btn-mobile-continue"
-              type="button"
-              class="cockpit-mobile-btn cockpit-mobile-btn--continue"
-            >
-              Continue
-            </button>
-
-            <button
-              id="btn-mobile-quit"
-              type="button"
-              class="cockpit-mobile-btn cockpit-mobile-btn--quit"
-            >
-              Quit
-            </button>
-          </nav>
+          <div class="landing-clouds" aria-hidden="true">
+            <canvas id="landing-clouds-canvas"></canvas>
+          </div>
+          <div class="landing-scrim" aria-hidden="true"></div>
         </div>
-      </main>
-    </section>
 
-  </div>
+        <div class="landing-actions">
+          <button id="btn-open-flight-guide" type="button" class="btn-guide">
+            <svg class="icon-svg text-sky" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#7dd3fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+              <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+            </svg>
+            <span>Flight Guide</span>
+          </button>
 
-  <script type="module" src="/js/main.js"></script>
-</body>
+          <button id="btn-enter-cockpit" type="button" class="btn-enter-cockpit">
+            <svg class="icon-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 22h20" />
+              <path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z" />
+            </svg>
+            <span>Enter Cockpit</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. COCKPIT CABIN MENU -->
+      <section id="screen-cockpit-menu" class="page-screen cockpit-page is-hidden" aria-label="Cockpit control cabin">
+        <header class="cockpit-header">
+          <span class="cockpit-brand">Sky Hooper</span>
+
+          <div class="cockpit-header-actions">
+            <button
+              id="btn-toggle-audio"
+              type="button"
+              aria-label="Enable cockpit audio"
+              class="btn-header-audio"
+            >
+              <svg id="icon-audio-on" class="icon-svg is-hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+              </svg>
+              <svg id="icon-audio-off" class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+                <line x1="22" x2="16" y1="9" y2="15" />
+                <line x1="16" x2="22" y1="9" y2="15" />
+              </svg>
+              <span id="label-audio-status">Audio Off</span>
+            </button>
+
+            <button id="btn-open-starter-guide" type="button" class="btn-header-guide">
+              <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m18 16 4-4-4-4" />
+                <path d="m6 8-4 4 4 4" />
+                <path d="m14.5 4-5 16" />
+              </svg>
+              <span>Starter Guide</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="cockpit-main">
+          <div id="cockpit-stage" class="cockpit-stage">
+            <img
+              id="cockpit-backdrop-img"
+              src="/assets/media/Unknoeewn_aa27e032.webp"
+              alt="Aircraft cockpit view looking out over cumulus clouds with START, CONTINUE, and QUIT controls"
+              referrerpolicy="no-referrer"
+              class="cockpit-backdrop-img"
+            />
+            <div id="cockpit-backdrop-fallback" class="cockpit-backdrop-fallback is-hidden"></div>
+
+            <!-- SVG Stage Layer: Clipped Drifting Clouds + Articulated Physical Controls -->
+            <svg
+              id="cockpit-stage-svg"
+              viewBox="0 0 1376 768"
+              aria-hidden="true"
+              class="cockpit-stage-svg"
+            >
+              <defs>
+                <clipPath id="cockpit-windshields-clip">
+                  <path d="M 30 34 Q 325 90 644 114 L 642 426 Q 400 434 166 446 Q 92 250 30 34 Z" />
+                  <path d="M 728 114 Q 1048 90 1344 34 Q 1280 250 1208 446 Q 974 434 732 426 Z" />
+                </clipPath>
+
+                <clipPath id="left-yoke-clip">
+                  <path d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z" />
+                </clipPath>
+
+                <clipPath id="right-yoke-clip">
+                  <path d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z" />
+                </clipPath>
+
+                <clipPath id="center-throttles-clip">
+                  <path d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z" />
+                </clipPath>
+
+                <clipPath id="center-slot-window">
+                  <rect x="598" y="512" width="176" height="142" rx="6" />
+                </clipPath>
+
+                <radialGradient id="yoke-recess-grad" cx="50%" cy="45%" r="60%">
+                  <stop offset="0%" stop-color="#141a20" />
+                  <stop offset="65%" stop-color="#0f1419" />
+                  <stop offset="100%" stop-color="#1a2027" />
+                </radialGradient>
+
+                <linearGradient id="throttle-console-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#323840" />
+                  <stop offset="50%" stop-color="#262c33" />
+                  <stop offset="100%" stop-color="#1b2026" />
+                </linearGradient>
+              </defs>
+
+              <!-- Drifting Clouds Masked Inside Both Windshields -->
+              <g clip-path="url(#cockpit-windshields-clip)">
+                <foreignObject x="0" y="0" width="1376" height="470">
+                  <div class="cockpit-clouds-layer">
+                    <canvas id="cockpit-clouds-canvas"></canvas>
+                    <div class="cockpit-cloud-band animate-cloud-band"></div>
+                  </div>
+                </foreignObject>
+              </g>
+
+              <!-- Articulated Left Control Yoke (START -> Turns Left) -->
+              <g id="cockpit-left-recess" class="cockpit-recess">
+                <path
+                  d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z"
+                  fill="url(#yoke-recess-grad)"
+                />
+                <circle cx="372" cy="596" r="34" fill="#1d242c" stroke="#2d3640" stroke-width="3" />
+                <circle cx="372" cy="596" r="20" fill="#101419" />
+              </g>
+              <g transform="translate(372, 608)">
+                <g id="cockpit-left-yoke" class="cockpit-yoke-left">
+                  <g transform="translate(-372, -608)" clip-path="url(#left-yoke-clip)">
+                    <image
+                      href="/assets/media/Unknoeewn_aa27e032.webp"
+                      x="0"
+                      y="0"
+                      width="1376"
+                      height="768"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Articulated Center Two Throttle Levers (CONTINUE -> Come Down) -->
+              <g id="cockpit-center-recess" class="cockpit-recess">
+                <path
+                  d="M 604 522 C 604 514 676 514 676 522 L 676 548 C 676 554 664 556 660 556 L 658 648 L 634 648 L 632 556 C 618 556 604 554 604 548 Z M 694 526 C 694 518 768 518 768 526 L 768 552 C 768 558 756 560 744 560 L 732 648 L 706 648 L 708 560 C 698 560 694 558 694 552 Z"
+                  fill="url(#throttle-console-grad)"
+                />
+                <rect x="634" y="534" width="24" height="114" rx="4" fill="#0d1015" />
+                <rect x="706" y="538" width="24" height="110" rx="4" fill="#0d1015" />
+              </g>
+              <g clip-path="url(#center-slot-window)">
+                <g id="cockpit-center-throttles" class="cockpit-throttles-group">
+                  <g clip-path="url(#center-throttles-clip)">
+                    <image
+                      href="/assets/media/Unknoeewn_aa27e032.webp"
+                      x="0"
+                      y="0"
+                      width="1376"
+                      height="768"
+                    />
+                  </g>
+                </g>
+              </g>
+
+              <!-- Articulated Right Control Yoke (QUIT -> Turns Right) -->
+              <g id="cockpit-right-recess" class="cockpit-recess">
+                <path
+                  d="M 842 612 C 836 564 852 508 874 504 C 896 500 910 518 906 558 C 904 584 912 598 940 604 C 964 608 982 580 1002 580 C 1022 580 1040 608 1064 604 C 1092 598 1100 584 1098 558 C 1094 518 1108 500 1130 504 C 1152 508 1168 564 1162 612 C 1154 662 1108 704 1002 708 C 896 704 850 662 842 612 Z"
+                  fill="url(#yoke-recess-grad)"
+                />
+                <circle cx="1002" cy="596" r="34" fill="#1d242c" stroke="#2d3640" stroke-width="3" />
+                <circle cx="1002" cy="596" r="20" fill="#101419" />
+              </g>
+              <g transform="translate(1002, 608)">
+                <g id="cockpit-right-yoke" class="cockpit-yoke-right">
+                  <g transform="translate(-1002, -608)" clip-path="url(#right-yoke-clip)">
+                    <image
+                      href="/assets/media/Unknoeewn_aa27e032.webp"
+                      x="0"
+                      y="0"
+                      width="1376"
+                      height="768"
+                    />
+                  </g>
+                </g>
+              </g>
+            </svg>
+
+            <!-- Subtle Gauge Backlights -->
+            <div id="gauge-glow-start" class="cockpit-gauge-glow cockpit-gauge-glow--start" aria-hidden="true"></div>
+            <div id="gauge-glow-quit" class="cockpit-gauge-glow cockpit-gauge-glow--quit" aria-hidden="true"></div>
+
+            <!-- Interactive Button Overlays -->
+            <button
+              id="btn-cockpit-start"
+              type="button"
+              aria-label="Start new flight game"
+              class="cockpit-btn cockpit-btn--start"
+            >
+              <span class="cockpit-btn-halo" aria-hidden="true"></span>
+              <span class="cockpit-btn-ring" aria-hidden="true"></span>
+              <span class="cockpit-btn-label">START</span>
+            </button>
+
+            <button
+              id="btn-cockpit-continue"
+              type="button"
+              aria-label="Continue flight"
+              class="cockpit-btn cockpit-btn--continue"
+            >
+              <span class="cockpit-btn-halo" aria-hidden="true"></span>
+              <span class="cockpit-throttle-ring" aria-hidden="true"></span>
+              <span class="cockpit-btn-label">CONTINUE</span>
+            </button>
+
+            <button
+              id="btn-cockpit-quit"
+              type="button"
+              aria-label="Quit to first page"
+              class="cockpit-btn cockpit-btn--quit"
+            >
+              <span class="cockpit-btn-halo" aria-hidden="true"></span>
+              <span class="cockpit-btn-ring" aria-hidden="true"></span>
+              <span class="cockpit-btn-label">QUIT</span>
+            </button>
+          </div>
+        </main>
+
+        <!-- Compact Mobile/Portrait Fallback Deck -->
+        <nav id="cockpit-mobile-nav" aria-label="Cockpit main menu" class="cockpit-mobile-nav is-hidden">
+          <button id="btn-mobile-start" type="button" class="cockpit-mobile-btn cockpit-mobile-btn--start">
+            Start Game
+          </button>
+          <button id="btn-mobile-continue" type="button" class="cockpit-mobile-btn cockpit-mobile-btn--continue">
+            Continue
+          </button>
+          <button id="btn-mobile-quit" type="button" class="cockpit-mobile-btn cockpit-mobile-btn--quit">
+            Quit
+          </button>
+        </nav>
+
+        <div id="cockpit-veil" class="cockpit-veil" aria-hidden="true"></div>
+      </section>
+
+      <!-- 3. GAME PROTOTYPE SCREEN -->
+      <section id="screen-game-prototype" class="page-screen game-page is-hidden" aria-label="World map game screen">
+        <img
+          id="game-prototype-img"
+          src="/assets/media/Screenshot_2026-11-28_at_22.45.05_b61a19d9.png"
+          alt="Airline delivery world map game screen showing New York and London hubs"
+          referrerpolicy="no-referrer"
+          class="game-image"
+        />
+        <div id="game-fallback" class="game-fallback is-hidden">
+          <p class="game-fallback-title">Game Screen</p>
+          <p id="game-fallback-mode" class="game-fallback-subtitle">Session mode: New Flight</p>
+        </div>
+
+        <div class="game-return-bar">
+          <button id="btn-return-cockpit" type="button" class="btn-return-cockpit">
+            <svg class="icon-svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fcd34d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 19-7-7 7-7" />
+              <path d="M19 12H5" />
+            </svg>
+            <span>Back to Cockpit</span>
+          </button>
+          <span id="game-session-label" class="game-session-label">New session</span>
+        </div>
+      </section>
+
+      <!-- FLIGHT GUIDE MODAL (Landing Page) -->
+      <div
+        id="modal-flight-guide"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="flight-guide-title"
+        class="modal-backdrop"
+      >
+        <div class="modal-panel">
+          <div class="modal-header">
+            <h2 id="flight-guide-title" class="modal-title">Pilot Guide</h2>
+            <button id="btn-close-flight-guide" type="button" aria-label="Close flight guide" class="modal-close-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body">
+            <p>
+              Welcome to <strong class="text-white">Sky Hooper</strong>. Enter the cockpit cabin to choose your mission mode:
+            </p>
+            <ul class="guide-list">
+              <li>
+                <strong class="text-emerald">START</strong> (Left Yoke): Turns the left yoke and begins a fresh delivery flight.
+              </li>
+              <li>
+                <strong class="text-amber">CONTINUE</strong> (Center Throttles): Pulls the center throttle levers down to resume your saved flight.
+              </li>
+              <li>
+                <strong class="text-rose">QUIT</strong> (Right Yoke): Turns the right yoke and returns to this start screen.
+              </li>
+            </ul>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-got-it-flight-guide" type="button" class="btn-modal-primary">
+              Got It
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STARTER GUIDE MODAL (Cockpit Menu) -->
+      <div
+        id="modal-starter-guide"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden="true"
+        aria-labelledby="starter-guide-title"
+        class="modal-backdrop"
+      >
+        <div class="modal-panel modal-panel--wide">
+          <div class="modal-header">
+            <h2 id="starter-guide-title" class="modal-title modal-title--prose">
+              HTML, CSS, JS &amp; Python (Flask) Project Architecture
+            </h2>
+            <button id="btn-close-starter-guide" type="button" aria-label="Close starter guide" class="modal-close-btn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="modal-body modal-body--scroll">
+            <section class="guide-section">
+              <h3 class="guide-section-title">01. Project Structure</h3>
+              <p>
+                This project runs on pure <strong class="text-white">HTML</strong>, <strong class="text-white">CSS</strong>,
+                <strong class="text-white">Vanilla JavaScript</strong>, and a <strong class="text-white">Python (Flask)</strong> backend for saving and resuming flights.
+              </p>
+              <pre class="guide-code-block">sky-hooper/
+├── index.html          (Landing, Cockpit &amp; Game HTML structure)
+├── css/                (style.css, landing.css, cockpit.css, animations.css, game.css)
+├── js/                 (main.js, app.js, cockpit.js, landing.js, navigation.js, game.js, save.js, sound.js, clouds.js)
+├── backend/            (app.py, game.py, database.py)
+└── assets/media/    (Cover, cockpit, and world-map images)</pre>
+            </section>
+
+            <section class="guide-section">
+              <div class="guide-section-head">
+                <h3 class="guide-section-title">02. Python Save/Load Endpoint (backend/app.py)</h3>
+                <button type="button" class="btn-copy-code" data-copy-target="snippet-python">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <pre id="snippet-python" class="guide-code-block guide-code-block--python">@app.get("/api/save")
+def get_saved_flight():
+    flight = load_saved_flight()
+    return jsonify({"saved": flight is not None, "flight": flight})
+
+@app.post("/api/save")
+def post_saved_flight():
+    ok, result = validate_saved_flight(request.get_json(silent=True))
+    if not ok:
+        return jsonify({"saved": False, "error": result}), 400
+    return jsonify({"saved": True, "flight": save_flight(result)})</pre>
+            </section>
+
+            <section class="guide-section">
+              <div class="guide-section-head">
+                <h3 class="guide-section-title">03. Hover Glow &amp; Cloud Drift CSS</h3>
+                <button type="button" class="btn-copy-code" data-copy-target="snippet-css">
+                  <span class="copy-label">Copy</span>
+                </button>
+              </div>
+              <pre id="snippet-css" class="guide-code-block guide-code-block--css">.cockpit-btn--start:hover .cockpit-btn-label {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 24px rgba(52, 211, 153, 0.75);
+}
+@keyframes cloudBandDrift {
+  0%   { transform: translate3d(-6%, 0, 0); }
+  50%  { transform: translate3d(4%, -1.5%, 0); }
+  100% { transform: translate3d(-6%, 0, 0); }
+}</pre>
+            </section>
+
+            <section class="guide-section">
+              <h3 class="guide-section-title">04. Running Locally</h3>
+              <ol class="guide-steps-list">
+                <li>Frontend static server: run <code class="guide-inline-code">npm run dev</code> on port 3000.</li>
+                <li>Python Flask backend: install <code class="guide-inline-code">pip install -r backend/requirements.txt</code> and run <code class="guide-inline-code">python backend/app.py</code>.</li>
+                <li>Progress saves automatically to <code class="guide-inline-code">localStorage</code> and syncs with <code class="guide-inline-code">/api/save</code> when Flask is active.</li>
+              </ol>
+            </section>
+          </div>
+
+          <div class="modal-footer">
+            <button id="btn-back-to-cockpit-guide" type="button" class="btn-modal-primary">
+              Back to Cockpit
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/js/main.js"></script>
+  </body>
 </html>
