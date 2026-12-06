@@ -17,6 +17,7 @@ export function initCockpitMenu({
 }) {
   const pageEl = document.getElementById('screen-cockpit-menu');
   const stageEl = document.getElementById('cockpit-stage');
+  const skyImg = document.getElementById('cockpit-sky-img');
   const backdropImg = document.getElementById('cockpit-backdrop-img');
   const backdropFallback = document.getElementById('cockpit-backdrop-fallback');
   const svgOverlay = document.getElementById('cockpit-stage-svg');
