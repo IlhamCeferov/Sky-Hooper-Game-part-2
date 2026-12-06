@@ -107,16 +107,34 @@
 
         <main class="cockpit-main">
           <div id="cockpit-stage" class="cockpit-stage">
+            <div id="cockpit-backdrop-fallback" class="cockpit-backdrop-fallback is-hidden"></div>
+
+            <!-- Layer 1 (Bottom): Outside Sky & Horizon Artwork -->
+            <img
+              id="cockpit-sky-img"
+              src="/assets/media/Cabin_clouds_f1235008.png"
+              alt=""
+              aria-hidden="true"
+              referrerpolicy="no-referrer"
+              class="cockpit-sky-img"
+            />
+
+            <!-- Layer 2 (Middle): Animated Drifting Clouds Strictly Above Sky & Behind Cabin -->
+            <div class="cockpit-clouds-layer" aria-hidden="true">
+              <canvas id="cockpit-clouds-canvas"></canvas>
+              <div class="cockpit-cloud-band animate-cloud-band"></div>
+            </div>
+
+            <!-- Layer 3 (Top Artwork): Cockpit Cabin Frame & Translucent Window Glass -->
             <img
               id="cockpit-backdrop-img"
-              src="/assets/media/Unknoeewn_aa27e032.webp"
+              src="/assets/media/Cabin_without_clouds_09df4f7b.png"
               alt="Aircraft cockpit view looking out over cumulus clouds with START, CONTINUE, and QUIT controls"
               referrerpolicy="no-referrer"
               class="cockpit-backdrop-img"
             />
-            <div id="cockpit-backdrop-fallback" class="cockpit-backdrop-fallback is-hidden"></div>
 
-            <!-- SVG Stage Layer: Clipped Drifting Clouds + Articulated Physical Controls -->
+            <!-- SVG Stage Layer: Articulated Physical Controls -->
             <svg
               id="cockpit-stage-svg"
               viewBox="0 0 1376 768"
@@ -124,11 +142,6 @@
               class="cockpit-stage-svg"
             >
               <defs>
-                <clipPath id="cockpit-windshields-clip">
-                  <path d="M 30 34 Q 325 90 644 114 L 642 426 Q 400 434 166 446 Q 92 250 30 34 Z" />
-                  <path d="M 728 114 Q 1048 90 1344 34 Q 1280 250 1208 446 Q 974 434 732 426 Z" />
-                </clipPath>
-
                 <clipPath id="left-yoke-clip">
                   <path d="M 212 612 C 206 564 222 508 244 504 C 266 500 280 518 276 558 C 274 584 282 598 310 604 C 334 608 352 580 372 580 C 392 580 410 608 434 604 C 462 598 470 584 468 558 C 464 518 478 500 500 504 C 522 508 538 564 532 612 C 524 662 478 704 372 708 C 266 704 220 662 212 612 Z" />
                 </clipPath>
@@ -157,16 +170,6 @@
                   <stop offset="100%" stop-color="#1b2026" />
                 </linearGradient>
               </defs>
-
-              <!-- Drifting Clouds Masked Inside Both Windshields -->
-              <g clip-path="url(#cockpit-windshields-clip)">
-                <foreignObject x="0" y="0" width="1376" height="470">
-                  <div class="cockpit-clouds-layer">
-                    <canvas id="cockpit-clouds-canvas"></canvas>
-                    <div class="cockpit-cloud-band animate-cloud-band"></div>
-                  </div>
-                </foreignObject>
-              </g>
 
               <!-- Articulated Left Control Yoke (START -> Turns Left) -->
               <g id="cockpit-left-recess" class="cockpit-recess">
