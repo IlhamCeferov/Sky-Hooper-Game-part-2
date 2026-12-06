@@ -52,7 +52,7 @@
 
 .cockpit-gauge-glow {
   position: absolute;
-  z-index: 3;
+  z-index: 5;
   width: 90px;
   height: 90px;
   border-radius: 50%;
