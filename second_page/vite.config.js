@@ -12,10 +12,12 @@ export default defineConfig(() => {
         closeBundle(error) {
           if (error) return;
           const distDir = path.resolve(process.cwd(), 'dist');
-          const srcAssets = path.resolve(process.cwd(), 'assets');
-          const distAssets = path.resolve(distDir, 'assets');
-          if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-            fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          for (const folder of ['assets', 'js']) {
+            const srcDir = path.resolve(process.cwd(), folder);
+            const destDir = path.resolve(distDir, folder);
+            if (fs.existsSync(distDir) && fs.existsSync(srcDir)) {
+              fs.cpSync(srcDir, destDir, {recursive: true, force: true});
+            }
           }
         },
       },

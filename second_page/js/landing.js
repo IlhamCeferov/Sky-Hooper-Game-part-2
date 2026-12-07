@@ -1,10 +1,10 @@
-import {attachDriftingClouds} from './clouds.js';
-import {soundFx} from './sound.js';
+(function (ns) {
 
 /**
  * Initializes the First / Cover Page (Sky Hooper) and Pilot Guide modal.
  */
-export function initLandingPage({onEnterCockpit}) {
+function initLandingPage({onEnterCockpit}) {
+  const {attachDriftingClouds, soundFx} = ns;
   const pageEl = document.getElementById('screen-first-page');
   const coverImg = document.getElementById('landing-cover-img');
   const fallbackEl = document.getElementById('landing-fallback');
@@ -104,3 +104,6 @@ export function initLandingPage({onEnterCockpit}) {
     },
   };
 }
+
+ns.initLandingPage = initLandingPage;
+})((window.SkyHooper = window.SkyHooper || {}));

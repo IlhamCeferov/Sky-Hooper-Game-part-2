@@ -1,3 +1,4 @@
+(function (ns) {
 /**
  * Multi-layered drifting cumulus cloud canvas controller.
  */
@@ -86,7 +87,7 @@ function createCluster(width, height, layer, mode, randomX = true) {
   };
 }
 
-export function attachDriftingClouds(canvas, options = {}) {
+function attachDriftingClouds(canvas, options = {}) {
   if (!canvas) {
     return {
       setSpeedMultiplier() {},
@@ -147,8 +148,12 @@ export function attachDriftingClouds(canvas, options = {}) {
   };
 
   resize();
-  const resizeObserver = new ResizeObserver(resize);
-  resizeObserver.observe(canvas);
+  const resizeObserver = typeof ResizeObserver === 'function' ? new ResizeObserver(resize) : null;
+  if (resizeObserver) {
+    resizeObserver.observe(canvas);
+  } else {
+    window.addEventListener('resize', resize);
+  }
 
   let lastTime = performance.now();
 
@@ -246,7 +251,14 @@ export function attachDriftingClouds(canvas, options = {}) {
     },
     destroy() {
       window.cancelAnimationFrame(animId);
-      resizeObserver.disconnect();
+      if (resizeObserver) {
+        resizeObserver.disconnect();
+      } else {
+        window.removeEventListener('resize', resize);
+      }
     },
   };
 }
+
+ns.attachDriftingClouds = attachDriftingClouds;
+})((window.SkyHooper = window.SkyHooper || {}));

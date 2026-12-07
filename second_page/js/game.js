@@ -1,10 +1,11 @@
+(function (ns) {
 
-import {soundFx} from './sound.js';
 
 /**
  * Initializes the teammate's world-map Game Prototype screen and Return to Cockpit handler.
  */
-export function initGameScreen({onSaveAndReturnToCockpit}) {
+function initGameScreen({onSaveAndReturnToCockpit}) {
+  const {soundFx} = ns;
   const gameImg = document.getElementById('game-prototype-img');
   const fallbackEl = document.getElementById('game-fallback');
   const fallbackModeEl = document.getElementById('game-fallback-mode');
@@ -59,3 +60,6 @@ export function initGameScreen({onSaveAndReturnToCockpit}) {
     configureSession,
   };
 }
+
+ns.initGameScreen = initGameScreen;
+})((window.SkyHooper = window.SkyHooper || {}));

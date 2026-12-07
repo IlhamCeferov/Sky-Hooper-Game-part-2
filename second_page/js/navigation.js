@@ -1,8 +1,9 @@
+(function (ns) {
 
 /**
  * Page navigation and transition controller between First Page, Cockpit Menu, and Game Screen.
  */
-export function createNavigator({screens, onScreenEnter}) {
+function createNavigator({screens, onScreenEnter}) {
   let currentScreen = 'FIRST_PAGE';
   let isTransitioning = false;
 
@@ -75,3 +76,6 @@ export function createNavigator({screens, onScreenEnter}) {
     navigateTo,
   };
 }
+
+ns.createNavigator = createNavigator;
+})((window.SkyHooper = window.SkyHooper || {}));

@@ -1,3 +1,4 @@
+(function (ns) {
 
 /**
  * Web Audio API synthesizer for cockpit clicks, chimes, and ambient wind noise.
@@ -170,4 +171,7 @@ class CockpitAudioEngine {
   }
 }
 
-export const soundFx = new CockpitAudioEngine();
+ns.soundFx = new CockpitAudioEngine();
+
+
+})((window.SkyHooper = window.SkyHooper || {}));

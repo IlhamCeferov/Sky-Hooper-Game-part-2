@@ -1,15 +1,19 @@
+(function (ns) {
 
-import {initCockpitMenu} from './cockpit.js';
-import {initGameScreen} from './game.js';
-import {initLandingPage} from './landing.js';
-import {createNavigator} from './navigation.js';
-import {loadSaveFromBackend, loadSavedFlight, persistSavedFlight} from './save.js';
-import {soundFx} from './sound.js';
 
 /**
  * Coordinates global application state, modals, audio, saves, and screen navigation.
  */
-export function createApp() {
+function createApp() {
+  const {
+    initCockpitMenu,
+    initGameScreen,
+    initLandingPage,
+    createNavigator,
+    soundFx,
+    save,
+  } = ns;
+  const {loadSaveFromBackend, loadSavedFlight, persistSavedFlight} = save;
   const state = {
     savedFlight: loadSavedFlight(),
     sessionMode: 'start',
@@ -155,3 +159,6 @@ export function createApp() {
 
   navigator.showImmediate('FIRST_PAGE');
 }
+
+ns.createApp = createApp;
+})((window.SkyHooper = window.SkyHooper || {}));

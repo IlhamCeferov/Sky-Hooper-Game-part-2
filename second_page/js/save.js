@@ -1,11 +1,12 @@
+(function (ns) {
 
 /**
  * Flight save persistence module.
  * Uses localStorage immediately and optionally syncs with the Python Flask API (/api/save).
  */
-export const STORAGE_KEY = 'sky_hooper_saved_flight_v1';
+const STORAGE_KEY = 'sky_hooper_saved_flight_v1';
 
-export function isValidSavedFlight(candidate) {
+function isValidSavedFlight(candidate) {
   if (!candidate || typeof candidate !== 'object') return false;
   return (
     typeof candidate.altitudeFt === 'number' &&
@@ -14,7 +15,7 @@ export function isValidSavedFlight(candidate) {
   );
 }
 
-export function normalizeSavedFlight(input = {}) {
+function normalizeSavedFlight(input = {}) {
   return {
     missionName: typeof input.missionName === 'string' ? input.missionName : 'New York — London Route',
     altitudeFt: Number.isFinite(input.altitudeFt) ? input.altitudeFt : 12000,
@@ -27,7 +28,7 @@ export function normalizeSavedFlight(input = {}) {
   };
 }
 
-export function loadSavedFlight() {
+function loadSavedFlight() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
@@ -38,7 +39,7 @@ export function loadSavedFlight() {
   }
 }
 
-export function persistSavedFlight(flight) {
+function persistSavedFlight(flight) {
   const normalized = normalizeSavedFlight(flight);
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
@@ -49,7 +50,7 @@ export function persistSavedFlight(flight) {
   return normalized;
 }
 
-export function clearSavedFlight() {
+function clearSavedFlight() {
   try {
     window.localStorage.removeItem(STORAGE_KEY);
   } catch {
@@ -60,7 +61,8 @@ export function clearSavedFlight() {
 /**
  * Best-effort sync to the Python Flask backend if running; fails silently when static-only.
  */
-export async function syncSaveToBackend(flight) {
+async function syncSaveToBackend(flight) {
+  if (window.location.protocol === 'file:') return;
   try {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 1200);
@@ -76,7 +78,8 @@ export async function syncSaveToBackend(flight) {
   }
 }
 
-export async function loadSaveFromBackend() {
+async function loadSaveFromBackend() {
+  if (window.location.protocol === 'file:') return null;
   try {
     const controller = new AbortController();
     const timeout = window.setTimeout(() => controller.abort(), 1200);
@@ -93,3 +96,15 @@ export async function loadSaveFromBackend() {
     return null;
   }
 }
+
+ns.save = {
+  STORAGE_KEY,
+  isValidSavedFlight,
+  normalizeSavedFlight,
+  loadSavedFlight,
+  persistSavedFlight,
+  clearSavedFlight,
+  syncSaveToBackend,
+  loadSaveFromBackend,
+};
+})((window.SkyHooper = window.SkyHooper || {}));

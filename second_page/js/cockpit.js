@@ -1,6 +1,5 @@
+(function (ns) {
 
-import {attachDriftingClouds} from './clouds.js';
-import {soundFx} from './sound.js';
 
 const STAGE_WIDTH = 1376;
 const STAGE_HEIGHT = 768;
@@ -8,13 +7,14 @@ const STAGE_HEIGHT = 768;
 /**
  * Initializes the interactive aircraft cockpit dashboard menu.
  */
-export function initCockpitMenu({
+function initCockpitMenu({
   onStartNewGame,
   onContinueGame,
   onQuitToFirstPage,
   onToggleAudio,
   onOpenStarterGuide,
 }) {
+  const {attachDriftingClouds, soundFx} = ns;
   const pageEl = document.getElementById('screen-cockpit-menu');
   const stageEl = document.getElementById('cockpit-stage');
   const skyImg = document.getElementById('cockpit-sky-img');
@@ -308,3 +308,6 @@ export function initCockpitMenu({
     },
   };
 }
+
+ns.initCockpitMenu = initCockpitMenu;
+})((window.SkyHooper = window.SkyHooper || {}));
