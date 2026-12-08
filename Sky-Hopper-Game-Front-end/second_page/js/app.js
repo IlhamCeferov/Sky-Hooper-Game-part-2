@@ -109,24 +109,17 @@ function createApp() {
   cockpitController = initCockpitMenu({
     onStartNewGame() {
       state.sessionMode = 'start';
-      gameController.configureSession({
-        sessionMode: 'start',
-        savedFlight: null,
-      });
-      navigator.navigateTo('PLAYING');
+      window.location.assign('/third_page/?mode=new');
     },
     onContinueGame() {
-      const latest = loadSavedFlight();
-      state.savedFlight = latest;
       state.sessionMode = 'continue';
-      gameController.configureSession({
-        sessionMode: 'continue',
-        savedFlight: latest,
-      });
-      navigator.navigateTo('PLAYING');
+      window.location.assign('/third_page/?mode=continue');
     },
     onQuitToFirstPage() {
-      navigator.navigateTo('FIRST_PAGE');
+      window.close();
+      if (!window.closed) {
+        window.location.assign('/first_page/?quit=1');
+      }
     },
     onToggleAudio() {
       state.audioEnabled = soundFx.setEnabled(!state.audioEnabled);
