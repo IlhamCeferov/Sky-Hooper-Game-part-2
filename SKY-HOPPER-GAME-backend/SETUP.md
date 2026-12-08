@@ -1,4 +1,4 @@
-# Skyhooper terminal game
+# Skyhooper game
 
 The game is written in Python and uses the existing MariaDB database `flight_game`. It uses the existing `airport` and `game` tables and creates one additional `game_save` table. It does not recreate, clear, or modify the existing airport, country, game, goal, or goal_reached tables.
 
@@ -9,7 +9,7 @@ The game is written in Python and uses the existing MariaDB database `flight_gam
 - A MariaDB account that can read the existing tables and create/modify rows in `game` and `game_save`
 - The `flight_game` database and its existing tables
 
-Install the Python dependency:
+Install the Python dependencies:
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -29,13 +29,23 @@ Create the new save table once:
 python main.py --setup-db
 ```
 
-Then start the game:
+Then start the terminal game:
 
 ```powershell
 python main.py
 ```
 
 Each campaign uses an existing `game` row as its identity. Its named save and full resumable state are stored in `game_save`; every successful flight or purchase is saved transactionally. Quitting also writes a final save. The game loads database settings from `.env` automatically, so you do not need to set them again in each PowerShell session.
+
+## Web game
+
+The map and game panel use the same Python game services and MariaDB saves as the terminal game. After installing the requirements and setting up the database above, run this from the backend directory:
+
+```powershell
+python ..\Sky-Hopper-Game-Front-end\third_page\api.py
+```
+
+On Windows, double-click `Run-Skyhooper.bat` in the repository root to start the backend and open `http://127.0.0.1:5000` in your browser. The intro page advances to the cockpit menu, where Start opens a new-campaign form and Continue displays saved campaigns. Both lead to the map and gameplay panel. The map uses OpenStreetMap tiles and needs an internet connection; its attribution is shown on the map. It zooms to the campaign's current airport when a campaign opens or a flight lands. The panel can plan and confirm flights, purchase fuel, view campaign status, install unlocked aircraft, and save and quit. Keep the server window running while playing; close it when you are finished.
 
 ## Current rule choices
 

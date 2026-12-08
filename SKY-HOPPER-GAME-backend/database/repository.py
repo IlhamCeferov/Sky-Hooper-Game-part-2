@@ -28,7 +28,8 @@ class GameRepository:
         try:
             with connection.cursor() as cursor:
                 cursor.execute(
-                    "SELECT ident, type, name, latitude_deg, longitude_deg "
+                    "SELECT ident, type, name, municipality, iso_country, "
+                    "latitude_deg, longitude_deg "
                     "FROM airport "
                     "WHERE latitude_deg IS NOT NULL "
                     "AND longitude_deg IS NOT NULL "
@@ -44,7 +45,8 @@ class GameRepository:
 
                 if not airports:
                     cursor.execute(
-                        "SELECT ident, type, name, latitude_deg, longitude_deg "
+                        "SELECT ident, type, name, municipality, iso_country, "
+                        "latitude_deg, longitude_deg "
                         "FROM airport "
                         "WHERE latitude_deg IS NOT NULL "
                         "AND longitude_deg IS NOT NULL "
