@@ -96,15 +96,15 @@ function showScreen(screenToShow) {
 ========================================= */
 
 function enterGame(mode) {
-  if (gameFallbackMode) {
-    gameFallbackMode.textContent = `Session mode: ${mode}`;
-  }
+  const gameMode = mode === "New Flight" ? "new" : "continue";
+  window.location.assign(`/third_page/?mode=${gameMode}`);
+}
 
-  if (gameSessionLabel) {
-    gameSessionLabel.textContent = mode;
+function quitGame() {
+  window.close();
+  if (!window.closed) {
+    window.location.replace("/first_page/?quit=1");
   }
-
-  showScreen(gameScreen);
 }
 
 enterCockpitButton?.addEventListener("click", () => {
@@ -120,7 +120,7 @@ continueButton?.addEventListener("click", () => {
 });
 
 quitButton?.addEventListener("click", () => {
-  showScreen(landingScreen);
+  quitGame();
 });
 
 mobileStartButton?.addEventListener("click", () => {
@@ -132,7 +132,7 @@ mobileContinueButton?.addEventListener("click", () => {
 });
 
 mobileQuitButton?.addEventListener("click", () => {
-  showScreen(landingScreen);
+  quitGame();
 });
 
 returnButton?.addEventListener("click", () => {
