@@ -1,0 +1,189 @@
+
+/* ========================================
+   SKY HOOPER - GAME SCREEN
+======================================== */
+
+.game-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  background: var(--bg-game);
+  isolation: isolate;
+}
+
+/* ========================================
+   GAME BACKGROUND IMAGE
+======================================== */
+
+.game-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  object-position: center;
+  background: #121212;
+}
+
+/* ========================================
+   FALLBACK SCREEN
+======================================== */
+
+.game-fallback {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 30px;
+  text-align: center;
+  background:
+    radial-gradient(
+      circle at 50% 40%,
+      rgba(56, 189, 248, 0.15),
+      transparent 55%
+    ),
+    linear-gradient(135deg, #0f172a, #020617);
+}
+
+.game-fallback-title {
+  margin: 0;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.game-fallback-subtitle {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: clamp(0.85rem, 2vw, 1.1rem);
+  letter-spacing: 0.06em;
+}
+
+/* ========================================
+   RETURN BAR
+======================================== */
+
+.game-return-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 68px;
+  padding: 12px 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(2, 6, 23, 0.92),
+    rgba(2, 6, 23, 0.45),
+    transparent
+  );
+}
+
+/* ========================================
+   RETURN TO COCKPIT BUTTON
+======================================== */
+
+.btn-return-cockpit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid rgba(56, 189, 248, 0.5);
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.88);
+  color: #bae6fd;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.btn-return-cockpit:hover {
+  border-color: var(--accent-sky);
+  background: rgba(7, 89, 133, 0.85);
+  box-shadow:
+    0 0 20px rgba(56, 189, 248, 0.2),
+    0 4px 14px rgba(0, 0, 0, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-return-cockpit:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-return-cockpit:focus-visible {
+  outline: 2px solid var(--accent-sky);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   RESPONSIVE LAYOUT
+======================================== */
+
+@media (max-width: 768px) {
+  .game-image {
+    object-fit: contain;
+  }
+
+  .game-return-bar {
+    min-height: 60px;
+    padding: 10px 16px;
+  }
+
+  .btn-return-cockpit {
+    min-height: 42px;
+    padding: 9px 16px;
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-return-bar {
+    padding: 10px 12px;
+  }
+
+  .btn-return-cockpit {
+    min-height: 40px;
+    padding: 8px 13px;
+    font-size: 0.72rem;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-return-cockpit {
+    transition: none;
+  }
+}

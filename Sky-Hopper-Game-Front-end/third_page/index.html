@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Airport Game</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="layout">
+    <section class="map-panel" aria-label="World airport map">
+      <div id="map" role="application" aria-label="Interactive OpenStreetMap"></div>
+      <p id="map-status" class="map-status" role="status" hidden></p>
+      <div class="zoom-controls">
+        <button data-zoom="in" aria-label="Zoom in">+</button>
+        <button data-zoom="out" aria-label="Zoom out">−</button>
+        <button data-zoom="reset" aria-label="Reset" title="Reset">⟲</button>
+      </div>
+    </section>
+
+    <aside class="game-panel" aria-label="Game controls">
+      <div class="sound-controls">
+        <input id="sound-volume" type="range" min="0" max="1" step="0.05" aria-label="Volume">
+        <button id="sound-toggle" class="game-button sound-toggle" type="button"></button>
+      </div>
+      <div id="game-app" aria-live="polite">
+        <p class="game-message">Connecting to the game...</p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+  <script src="game.js"></script>
+  <script src="/second_page/js/sound.js"></script>
+  <script src="buttonSounds.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>
