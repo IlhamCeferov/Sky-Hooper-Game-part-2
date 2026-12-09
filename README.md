@@ -4,6 +4,48 @@
 
 Peli on suunniteltu **K12-ikärajalle**. Pelissä ei ole onnettomuuksia, joissa ihmiset loukkaantuvat tai kuolevat. Virheet aiheuttavat taloudellisia rangaistuksia, maineen menettämistä tai ympäristöön liittyviä seuraamuksia.
 
+## Pelin käynnistäminen
+
+Tarvitset Windowsilla:
+
+* Pythonin
+* MariaDB/MySQL-tietokannan
+* projektin tietokanta-asetukset tiedostossa `SKY-HOPPER-GAME-backend\.env`
+
+Kopioi tarvittaessa asetusesimerkki `.env.example` tiedostosta `.env`-tiedostoksi ja täytä `DB_USER`, `DB_PASSWORD` sekä muut tarvittavat tietokantatiedot.
+
+Asenna Python-riippuvuudet projektin juurihakemistosta:
+
+```powershell
+python -m pip install -r .\SKY-HOPPER-GAME-backend\requirements.txt
+```
+
+Alusta pelin tietokantataulu ensimmäisellä käynnistyskerralla:
+
+```powershell
+cd .\SKY-HOPPER-GAME-backend
+python main.py --setup-db
+cd ..
+```
+
+### Käynnistäminen `Run-Skyhooper.bat`-tiedostolla
+
+1. Kaksoisnapsauta projektin juurihakemistossa olevaa tiedostoa `Run-Skyhooper.bat`.
+2. Odota, että palvelin käynnistyy.
+3. Peli avautuu automaattisesti selaimeen osoitteeseen <http://127.0.0.1:5000>.
+
+### Käynnistäminen komentoriviltä
+
+Suorita seuraavat komennot projektin juurihakemistossa:
+
+```powershell
+python .\Sky-Hopper-Game-Front-end\third_page\api.py
+```
+
+Avaa sen jälkeen selaimessa <http://127.0.0.1:5000>.
+
+Pysäytä komennolla käynnistetty pelipalvelin painamalla komentorivillä `Ctrl+C`.
+
 ## Pelin päätoiminnot
 
 Jokaisella lennolla pelaaja päättää:
